@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-4">كشوف الراتب الخاصة بي</h3>
+
+<table class="table table-bordered shadow">
+    <thead class="table-primary">
+        <tr>
+            <th>الشهر</th>
+            <th>تحميل</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for b in bulletins %}
+        <tr>
+            <td>{{ b.month }}</td>
+            <td>
+                <a href="/download/{{ b.filename }}" class="btn btn-success btn-sm">
+                    تحميل PDF
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

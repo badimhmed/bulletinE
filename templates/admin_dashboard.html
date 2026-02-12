@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-4">لوحة تحكم DAAF</h3>
+<div>
+    <form method="get">
+       <input type="text" name="search" class="form-control"  placeholder="بحث بالستدلال" value="{{ search or '' }}">
+    <br/>
+       <button type="submit" class="btn btn-info">بحث</button>
+    </form>
+</div>
+<br/>
+<div class="row">
+    <div class="col-md-4">
+        <div class="card card-dashboard shadow text-center p-4">
+            <h5>عدد الموظفين</h5>
+            <h2 class="text-primary">{{ users_count }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card card-dashboard shadow text-center p-4">
+            <h5>عدد الكشوف</h5>
+            <h2 class="text-success">{{ bulletins_count }}</h2>
+        </div>
+    </div>
+</div>
+
+
+<div>
+<table>
+    <tr>
+        <th>الرقم الاستدلالي</th>
+        <th>الاسم</th>
+        <th>الكشوف</th>
+    </tr>
+    {% for emp in employees %}
+    <tr>
+        <td>{{ emp.matricule }}</td>
+        <td>{{ emp.name }}</td>
+        <td><a href="{{ url_for('view_bulletins_admin', matricule=emp.matricule) }}">عرض الكشوف</a></td>
+    </tr>
+    {% endfor %}
+</table>
+
+</div>
+<h3>كشوف {{ matricule }}</h3>
+<ul>
+    {% for b in bulletins %}
+    <li>{{ b.filename }} - <a href="{{ url_for('download_file_admin', filename=b.filename) }}">تحميل</a></li>
+    {% endfor %}
+</ul>
+
+
+{% endblock %}

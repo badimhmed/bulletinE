@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h4>استيراد موظفين عبر Excel</h4>
+
+<div class="card p-4 shadow col-md-6">
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" class="form-control mb-3" required>
+        <button class="btn btn-info w-100">استيراد</button>
+    </form>
+</div>
+
+{% endblock %}
